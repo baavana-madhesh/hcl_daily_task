@@ -32,7 +32,7 @@ public class StudentManagement {
         // Predicate - Filter passed students
         Predicate<Student> isPassed = student -> student.marks >= 50;
 
-        System.out.println("\nPASSED STUDENTS");
+        System.out.println("\nSTUDENTS >50 MARKS");
         students.stream()
                 .filter(isPassed)
                 .forEach(s -> System.out.println(s.name + " - " + s.marks));
@@ -49,77 +49,6 @@ public class StudentManagement {
                 .map(displayStudent)
                 .forEach(printStudent);
 
-        // Stream operations
-        long passedCount = students.stream()
-                .filter(isPassed)
-                .count();
-
-        int highestMarks = students.stream()
-                .mapToInt(student -> student.marks)
-                .max()
-                .orElse(0);
-
-        double averageMarks = students.stream()
-                .mapToInt(student -> student.marks)
-                .average()
-                .orElse(0.0);
-
-        System.out.println("\nSTUDENT STATISTICS");
-        System.out.println("Passed Students: " + passedCount);
-        System.out.println("Highest Marks: " + highestMarks);
-        System.out.println("Average Marks: " + averageMarks);
-
-        // Optional - Find student safely
-        System.out.println("\nOPTIONAL SEARCH");
-
-        Optional<Student> result = students.stream()
-                .filter(s -> s.id == 101)
-                .findFirst();
-
-        result.ifPresentOrElse(
-                student -> System.out.println("Found: " + student.name),
-                () -> System.out.println("Student not found")
-        );
-
-        Optional<Student> missing = students.stream()
-                .filter(s -> s.id == 115)
-                .findFirst();
-
-        missing.ifPresentOrElse(
-                student -> System.out.println("Found: " + student.name),
-                () -> System.out.println("Student not found")
-        );
-
-        // Text Blocks and Switch Expressions
-        System.out.println("\nSTUDENT REPORTS");
-
-        students.forEach(student -> {
-
-            String grade = switch (student.marks / 10) {
-                case 10, 9 -> "A";
-                case 8 -> "B";
-                case 7 -> "C";
-                case 6 -> "D";
-                default -> "F";
-            };
-
-            String report = """
-                    ------------------------
-                    STUDENT REPORT
-                    ------------------------
-                    ID: %d
-                    Name: %s
-                    Marks: %d
-                    Grade: %s
-                    ------------------------
-                    """.formatted(
-                    student.id,
-                    student.name,
-                    student.marks,
-                    grade
-            );
-
-            System.out.println(report);
-        });
+        
     }
 }
