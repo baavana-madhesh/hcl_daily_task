@@ -4,6 +4,10 @@ public class StudentRecord {
 
     public static void main(String[] args) {
 System.out.println("Student Record Application Started");
+
+        System.out.println("Welcome to Student Management System");
+
+
         int[] ids = {101, 102, 103};
         String[] names = {"Baavana", "Priya", "Arun"};
 
