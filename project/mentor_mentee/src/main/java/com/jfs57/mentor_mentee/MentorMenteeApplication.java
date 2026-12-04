@@ -1,4 +1,4 @@
-package mentor_mentee;
+package com.jfs57.mentor_mentee;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
