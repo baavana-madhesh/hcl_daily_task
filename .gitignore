@@ -23,3 +23,23 @@ pom.xml.versionsBackup
 # OS
 .DS_Store
 Thumbs.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Frontend builds
+dist/
+.next/
+build/
+coverage/
+
+# Local database/session files
+*.session.sql
