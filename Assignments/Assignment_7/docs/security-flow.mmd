@@ -1,0 +1,13 @@
+flowchart TD
+ A[Client submits username and password] --> B[AuthController]
+ B --> C[AuthenticationManager]
+ C --> D[UserDetailsService and BCrypt password check]
+ D -->|Valid credentials| E[JWT Service signs access token]
+ E --> F[Client receives access and refresh tokens]
+ F --> G[Client sends Authorization Bearer token]
+ G --> H[JWT filter verifies signature and expiry]
+ H --> I[SecurityContext contains authenticated user and roles]
+ I --> J{Role authorization}
+ J -->|Allowed| K[Protected controller]
+ J -->|Denied| L[403 Forbidden]
+ H -->|Missing invalid or expired| M[401 Unauthorized]
