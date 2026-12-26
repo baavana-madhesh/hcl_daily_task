@@ -81,4 +81,19 @@ public class GlobalExceptionHandler {
                 .badRequest()
                 .body(problem);
     }
+    @ExceptionHandler(IllegalArgumentException.class)
+public ResponseEntity<ProblemDetail> handleIllegalArgument(
+        IllegalArgumentException ex) {
+
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.BAD_REQUEST,
+            ex.getMessage()
+    );
+
+    problem.setTitle("Invalid Request Parameter");
+
+    return ResponseEntity
+            .badRequest()
+            .body(problem);
+}
 }

@@ -43,3 +43,7 @@ coverage/
 
 # Local database/session files
 *.session.sql
+
+# Java JVM crash reports
+hs_err_pid*.log
+replay_pid*.log

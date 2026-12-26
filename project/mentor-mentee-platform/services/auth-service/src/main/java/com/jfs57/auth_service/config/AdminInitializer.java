@@ -11,6 +11,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.Locale;
+
 @Configuration
 public class AdminInitializer {
 
@@ -24,16 +26,26 @@ public class AdminInitializer {
 
         return args -> {
 
-            String normalizedEmail = email.trim().toLowerCase(java.util.Locale.ROOT);
+            if (name == null || name.isBlank()
+                    || email == null || email.isBlank()
+                    || password == null || password.isBlank()) {
+                throw new IllegalStateException(
+                        "Initial ADMIN credentials must be configured."
+                );
+            }
 
-if (userRepository.existsByEmail(normalizedEmail)) {
+            String normalizedEmail =
+                    email.trim().toLowerCase(Locale.ROOT);
+
+            if (userRepository.existsByEmail(normalizedEmail)) {
                 System.out.println("Initial ADMIN already exists.");
                 return;
             }
 
             User admin = new User();
-            admin.setName(name);
-           admin.setEmail(normalizedEmail);            admin.setRole(Role.ADMIN);
+            admin.setName(name.trim());
+            admin.setEmail(normalizedEmail);
+            admin.setRole(Role.ADMIN);
             admin.setPassword(passwordEncoder.encode(password));
 
             userRepository.save(admin);
