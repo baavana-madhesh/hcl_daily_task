@@ -1,0 +1,2 @@
+{"@timestamp":"2026-12-30T08:50:00.000+05:30","@version":"1","message":"Book creation request received","logger_name":"com.hcl.books_api.service.BookService","thread_name":"http-nio-8080-exec-1","level":"INFO","level_value":20000,"service":"books-api","correlationId":"DAY37-TEST-001"}
+{"@timestamp":"2026-12-30T08:50:00.120+05:30","@version":"1","message":"Book created successfully","logger_name":"com.hcl.books_api.service.BookService","thread_name":"http-nio-8080-exec-1","level":"INFO","level_value":20000,"service":"books-api","correlationId":"DAY37-TEST-001"}
